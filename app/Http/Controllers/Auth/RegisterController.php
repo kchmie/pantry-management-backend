@@ -10,6 +10,12 @@ use Illuminate\Http\JsonResponse;
 
 class RegisterController extends Controller
 {
+    /**
+     * Rejestracja użytkownika
+     *
+     * Tworzy nowe konto użytkownika na podstawie adresu
+     * e-mail, nazwy oraz hasła.
+     */
     public function register(RegisterRequest $request): JsonResponse
     {
         $validated = $request->validated();
