@@ -10,6 +10,7 @@ use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
+use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 
 class PasswordResetController extends Controller
 {
@@ -22,12 +23,16 @@ class PasswordResetController extends Controller
      */
     public function sendResetLink(ForgotPasswordRequest $request): JsonResponse
     {
-
         $validated = $request->validated();
-        Password::sendResetLink([
-            'email' => $validated['email'],
-            fn ($query) => $query->whereNotNull('password'),
-        ]);
+
+        try {
+            Password::sendResetLink([
+                'email' => $validated['email'],
+                fn ($query) => $query->whereNotNull('password'),
+            ]);
+        } catch (TransportExceptionInterface $e) {
+            report($e);
+        }
 
         return response()->json([
             'message' => 'If an eligible account exists, a password reset link will be sent.',
