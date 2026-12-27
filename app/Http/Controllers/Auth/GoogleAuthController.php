@@ -15,11 +15,27 @@ use Laravel\Socialite\Two\InvalidStateException;
 
 class GoogleAuthController extends Controller
 {
+    /**
+     * Logowanie przez Google
+     *
+     * Przekierowuje użytkownika do Google w celu
+     * uwierzytelnienia za pomocą protokołu OAuth.
+     */
     public function redirect()
     {
         return Socialite::driver('google')->redirect();
     }
 
+    /**
+     * Obsługa odpowiedzi Google OAuth
+     *
+     * Weryfikuje odpowiedź Google, tworzy konto nowego
+     * użytkownika lub loguje istniejącego użytkownika.
+     *
+     * Po zakończeniu przekierowuje użytkownika do frontendu.
+     * Istniejące konta z tym samym adresem e-mail
+     * nie są automatycznie łączone.
+     */
     public function callback(Request $request)
     {
         if ($request->query('error') === 'access_denied') {
