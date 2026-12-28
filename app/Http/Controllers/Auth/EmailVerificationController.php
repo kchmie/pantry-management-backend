@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Auth\Events\Verified;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 
@@ -18,14 +17,14 @@ class EmailVerificationController extends Controller
      * Potwierdza adres e-mail użytkownika na podstawie
      * podpisanego linku weryfikacyjnego.
      *
-     * Po poprawnej weryfikacji przekierowuje użytkownika
-     * do aplikacji frontendowej.
-     *  Link zawiera dodatkowe parametry expires oraz signature,
-     *  generowane automatycznie przez Laravel.
-     *  Nieprawidłowy lub wygasły link zwraca HTTP 403.
-     *  Brak użytkownika zwraca HTTP 404.
+     * Po poprawnej weryfikacji zwraca odpowiedź JSON.
+     * Link zawiera parametry expires oraz signature,
+     * generowane automatycznie przez Laravel.
+     *
+     * Nieprawidłowy lub wygasły link zwraca HTTP 403.
+     * Brak użytkownika zwraca HTTP 404.
      */
-    public function verify(int $id, string $hash): RedirectResponse
+    public function verify(int $id, string $hash): JsonResponse
     {
         $user = User::findOrFail($id);
         if (! hash_equals(sha1($user->getEmailForVerification()), $hash)) {
@@ -37,7 +36,9 @@ class EmailVerificationController extends Controller
             }
         }
 
-        return redirect(config('app.frontend_url').'/email-verified');
+        return response()->json([
+            'message' => 'Email verified successfully.',
+        ], 200);
     }
 
     /**
