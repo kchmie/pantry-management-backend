@@ -36,12 +36,6 @@ class User extends Authenticatable
     {
         return $this->hasMany(OAuthAccount::class);
     }
-
-    public function ownedHouseholds(): HasMany
-    {
-        return $this->hasMany(Household::class, 'owner_id');
-    }
-
     public function households(): BelongsToMany
     {
         return $this->belongsToMany(Household::class, 'household_user')
