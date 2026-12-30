@@ -115,6 +115,8 @@ class GoogleAuthController extends Controller
                     'password' => null,
                 ]);
 
+                $user->markEmailAsVerified();
+
                 $user->oauthAccounts()->create([
                     'provider' => 'google',
                     'provider_user_id' => $googleId,
