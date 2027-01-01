@@ -4,6 +4,8 @@ use App\Http\Controllers\Auth\EmailVerificationController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\InventoryItemController;
+use App\Http\Controllers\ProductController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -37,5 +39,13 @@ Route::post('/email/verification-notification', [EmailVerificationController::cl
     ->middleware(['auth:sanctum', 'throttle:6,1']);
 
 Route::middleware(['auth:sanctum', 'verified'])->group(function () {
-    // Routes requiring a verified email address.
+    Route::post(
+        '/households/{household}/inventory-items',
+        [InventoryItemController::class, 'store']
+    );
+    Route::post(
+        '/households/{household}/products',
+        [ProductController::class, 'store']
+    );
+
 });
